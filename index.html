@@ -55,7 +55,7 @@ header{border-bottom:1px solid #282d3e;position:sticky;top:0;z-index:3;backgroun
 </g>
 <line id="trace-beam" x1="265" x2="265" y1="14" y2="306" stroke="url(#beam)" stroke-width="2.3"/>
 </svg>
-<figcaption class="controls"><span>Noise becomes signal</span><button type="button" class="linkbtn" id="replay" hidden>Replay motion</button></figcaption>
+<figcaption class="controls"><span>Noise becomes signal</span><button type="button" class="linkbtn" id="toggle-motion" hidden>Pause motion</button></figcaption>
 </figure>
 </section>
 <section class="chapter career" id="work" aria-labelledby="work-title"><div class="wrap"><div><span class="eyebrow">Selected experience</span><h2 id="work-title">From software to production AI.</h2><p class="chap-intro">What makes his judgment useful is the range of constraints he’s worked under: trading systems where timing matters, Romanian medical reporting where language matters, and embedded AI where every milliwatt matters. It’s why his advice starts with the job the system has to do, not with a model or vendor.</p><div class="career-links"><a href="https://ai-labs.ro/mihai-cvasnievschi/">Full professional bio</a><a href="https://ai-labs.ro/">RO AI Labs advisory</a></div></div>
@@ -127,7 +127,7 @@ header{border-bottom:1px solid #282d3e;position:sticky;top:0;z-index:3;backgroun
   const pixels = document.querySelector('#trace-pixels');
   const cut = document.querySelector('#trace-cut');
   const beam = document.querySelector('#trace-beam');
-  const replay = document.querySelector('#replay');
+  const toggle = document.querySelector('#toggle-motion');
   let seed = 43;
   function rand(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
   const points = Array.from({length:94},() => {
@@ -140,7 +140,7 @@ header{border-bottom:1px solid #282d3e;position:sticky;top:0;z-index:3;backgroun
     n.setAttribute('fill',rand()>.76 ? '#cfddfc' : '#507fff');
     pixels.append(n); return {n,x,y,opacity};
   });
-  let frame = 0, started = 0;
+  let frame = 0, timer = 0, started = 0, paused = false;
   function draw(t) {
     const ease = 1 - Math.pow(1-t,3);
     const sweep = 84 + 181 * ease;
@@ -152,13 +152,41 @@ header{border-bottom:1px solid #282d3e;position:sticky;top:0;z-index:3;backgroun
       n.setAttribute('opacity',(opacity*(.55+.45*ease)).toFixed(2));
     });
   }
-  function tick(now){ if(!started)started=now; const t=Math.min(1,(now-started)/1500); draw(t); if(t<1)frame=requestAnimationFrame(tick); }
-  function play(){ cancelAnimationFrame(frame); started=0; replay.hidden=reduce.matches; if(reduce.matches){draw(1);return;} draw(0); frame=requestAnimationFrame(tick); }
-  replay.addEventListener('click',play); reduce.addEventListener('change',play); play();
+  function stop(){ cancelAnimationFrame(frame); clearTimeout(timer); frame=0; timer=0; }
+  function tick(now){
+    if (!started) started=now;
+    const t=Math.min(1,(now-started)/1500);
+    draw(t);
+    if(t<1) frame=requestAnimationFrame(tick);
+    else timer=setTimeout(start,4000);
+  }
+  function start(){
+    stop();
+    if (paused || reduce.matches || document.hidden) return;
+    started=0;
+    frame=requestAnimationFrame(tick);
+  }
+  function syncMotion(){
+    stop();
+    toggle.hidden=reduce.matches;
+    if(reduce.matches){draw(1);return;}
+    if(!paused && !document.hidden)start();
+  }
+  toggle.addEventListener('click',()=>{
+    paused=!paused;
+    toggle.textContent=paused?'Resume motion':'Pause motion';
+    if(paused)stop();
+    else start();
+  });
+  reduce.addEventListener('change',syncMotion);
+  document.addEventListener('visibilitychange',syncMotion);
+  draw(1);
+  syncMotion();
   if('IntersectionObserver' in window){const el=document.querySelector('#work'); const observer=new IntersectionObserver((entries)=>{if(entries.some(e=>e.isIntersecting)){el.classList.add('journey-reveal');observer.disconnect();}},{threshold:.2});observer.observe(el);}
 })();
 </script>
 </body></html>
+
 
 
 
