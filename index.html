@@ -1,177 +1,119 @@
 <!doctype html>
-<html lang="en" id="intro">
+<html lang="en" id="top">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfbf8">
-  <title>Mihai Cvasnievschi | AI Adviser and Speaker in Bucharest</title>
-  <meta name="description" content="Mihai Cvasnievschi is an AI adviser, engineer, speaker and founder of RO AI Labs in Bucharest, Romania. Read his work on AI adoption, benchmarks and coding agents.">
-  <link rel="canonical" href="https://cvasnievschi.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a15ff'/%3E%3Cpath d='M13 44V20l11 12 11-12v24m17-21c-14-10-19 29 0 19' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Mihai Cvasnievschi | What survives the AI demo?">
-  <meta property="og:description" content="Writing, talks and practical AI work from Mihai Cvasnievschi, AI adviser and speaker in Bucharest, Romania.">
-  <meta property="og:url" content="https://cvasnievschi.com/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://cvasnievschi.com/","mainEntity":{"@type":"Person","@id":"https://cvasnievschi.com/#mihai","name":"Mihai Cvasnievschi","url":"https://cvasnievschi.com/","jobTitle":"AI adviser, engineer and speaker","sameAs":["https://www.linkedin.com/in/mihaicvasnievschi/"],"worksFor":{"@type":"Organization","name":"RO AI Labs","url":"https://ai-labs.ro/"},"workLocation":{"@type":"Place","name":"Bucharest, Romania"},"knowsAbout":["AI strategy and adoption","AI literacy","AI coding agents","AI evaluation"]}}</script>
-  <style>
-    :root{--paper:#fcfbf8;--ink:#0b0b0c;--blue:#1a15ff;--muted:#413f43;--gutter:clamp(1.05rem,3.8vw,4rem);--wide:94rem;--rule:1px solid currentColor}
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-padding-top:5.25rem}
-    body{margin:0;color:var(--ink);background:var(--paper);font:500 1rem/1.45 Arial,Helvetica,sans-serif}
-    .wrap{width:min(100%,var(--wide));margin-inline:auto;padding-inline:var(--gutter)}
-    a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.075em}
-    a:focus-visible,main:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-    .skip{position:absolute;z-index:5;inset:1rem auto auto 1rem;padding:.7rem 1rem;color:#fff;background:var(--ink);transform:translateY(-200%)}
-    .skip:focus{transform:none}
-    .header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--ink)}
-    .top{display:grid;grid-template-columns:1fr auto minmax(8rem,14rem);gap:clamp(1rem,3.1vw,3rem);align-items:center;min-height:4.15rem}
-    .brand{width:fit-content;font-size:clamp(1.18rem,2.4vw,2.1rem);letter-spacing:-.061em;font-weight:900;text-decoration:none;line-height:1.04}
-    nav{display:flex;align-items:center;gap:clamp(.65rem,1.3vw,1.35rem);font-size:clamp(.92rem,1.4vw,1.25rem);font-weight:800;white-space:nowrap}
-    nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-    nav a:hover,.brand:hover{text-decoration:underline}
-    .divider{font-weight:500;opacity:.67}
-    .folios{display:flex;align-items:center;gap:.45rem;color:var(--ink);font:700 .75rem/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums}
-    .folios span{flex:1;padding:.2rem .12rem .38rem;border-bottom:3px solid currentColor}
-    .folios span[data-current]{color:var(--blue)}
-    .hero{padding-block:clamp(2rem,4.7vw,5.6rem) clamp(1.35rem,2.8vw,2.8rem)}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.24fr);gap:clamp(1rem,2.4vw,2.8rem);align-items:center}
-    h1,h2,h3,p{margin:0}
-    h1{font-size:clamp(3.2rem,8.35vw,8.75rem);letter-spacing:-.088em;line-height:.88;font-weight:900}
-    h1>span{display:block}
-    .hero p{margin-top:clamp(.85rem,1.6vw,1.5rem);font-size:clamp(1.04rem,1.85vw,1.7rem);font-weight:750;line-height:1.23;letter-spacing:-.035em;text-wrap:pretty}
-    .slide-art{width:100%;height:auto;max-height:17rem;display:block}
-    .hero-action{display:flex;justify-content:flex-end;margin-top:clamp(.9rem,2.05vw,2.2rem);font-size:clamp(1.08rem,2.05vw,1.8rem);font-weight:900;letter-spacing:-.04em;color:var(--blue)}
-    .hero-action a,.contact a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;width:fit-content}
-    .chapter{padding-block:clamp(1.45rem,3vw,3.2rem)}
-    .writing{background:var(--blue);color:#fff}
-    .work{background:var(--ink);color:#fff}
-    h2{font-size:clamp(1.75rem,4.55vw,4.55rem);line-height:1.02;letter-spacing:-.066em;font-weight:900;margin-bottom:clamp(.9rem,1.8vw,1.9rem)}
-    .index{font-variant-numeric:tabular-nums}
-    .links{list-style:none;padding:0;margin:0}
-    .writing .links{border-top:var(--rule)}
-    .writing li+li{border-top:var(--rule)}
-    .writing .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1.5rem;align-items:center;padding:clamp(.86rem,1.55vw,1.55rem) 0}
-    .entry{display:block;text-decoration:none}
-    .entry:focus-visible{outline-offset:3px}
-    .entry-title{display:inline;font-size:clamp(1.46rem,3.56vw,3.75rem);font-weight:900;line-height:1.06;letter-spacing:-.057em;text-decoration:underline;text-underline-offset:.135em;text-decoration-thickness:.065em;text-wrap:pretty}
-    .entry:hover .entry-title{text-decoration-thickness:.12em}
-    .note{display:block;margin-top:.38rem;font-size:clamp(.92rem,1.2vw,1.1rem);line-height:1.4;max-width:49ch}
-    .out{font-size:clamp(.85rem,1.4vw,1.28rem);font-weight:800;white-space:nowrap;text-decoration:underline}
-    .work .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,2vw,1.7rem)}
-    .work li+li{border-left:var(--rule);padding-inline-start:clamp(.75rem,2vw,1.7rem)}
-    .work .entry-title{font-size:clamp(1.4rem,2.55vw,2.75rem)}
-    .work .note{color:#d7d6db}
-    .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem 1.2rem;padding-block:clamp(1.2rem,2.8vw,2.8rem);color:var(--blue);font-size:clamp(1rem,1.9vw,1.8rem);font-weight:900;letter-spacing:-.035em}
-    .contact-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
-    .contact-links a{font-size:.77em;letter-spacing:-.02em}
-    @media(min-width:1500px){h1{font-size:8.25rem}}
-    @media(max-width:59rem){h1{font-size:clamp(3.15rem,8.7vw,6.35rem)}.top{gap:1rem}}
-    @media(max-width:43rem){
-      html{scroll-padding-top:7.45rem}
-      .top{grid-template-columns:minmax(0,1fr) auto;gap:0 .7rem;padding-block:.48rem .6rem;min-height:0}
-      .brand{grid-column:1/-1;margin-top:.15rem}
-      nav{grid-column:1/-1}
-      .folios{grid-column:1/-1;font-size:.66rem}
-      .folios span{padding:0 0 .22rem;border-bottom-width:2px}
-      .hero-grid{grid-template-columns:1fr;gap:.6rem}
-      h1{font-size:clamp(2.75rem,9.85vw,4.7rem);letter-spacing:-.079em}
-      .hero p{max-width:36ch}
-      .slide-art{width:min(55%,12rem);max-height:7.5rem;justify-self:center}
-      .hero-action{justify-content:center;margin-top:.15rem}
-      .writing .entry{grid-template-columns:1fr;gap:.5rem}
-      .work .links{display:block}
-      .work li+li{border-left:0;border-top:var(--rule);padding-inline-start:0}
-      .work .entry{padding-block:.65rem}
-      .work li:first-child .entry{padding-top:0}
-      .contact-links a{font-size:.93rem}
-    }
-    @media(prefers-reduced-motion:no-preference){
-      html{scroll-behavior:smooth}
-      .slide-art{animation:deck-in .55s cubic-bezier(.15,.7,.25,1) both}
-      .folios span{transition:color .18s ease-out}
-      @keyframes deck-in{from{transform:translateX(.8rem);opacity:0}to{transform:none;opacity:1}}
-    }
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihai Cvasnievschi | AI Speaker, Podcast Guest & Adviser in Bucharest</title>
+<meta name="description" content="Mihai Cvasnievschi is a Bucharest-based AI speaker, engineer and founder of RO AI Labs. Explore keynotes, podcast topics, writing and production AI work.">
+<link rel="canonical" href="https://cvasnievschi.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mihai Cvasnievschi | AI Speaker &amp; Podcast Guest">
+<meta property="og:description" content="Keynotes, podcast topics and published writing from Mihai Cvasnievschi, AI speaker and founder of RO AI Labs in Bucharest.">
+<meta property="og:url" content="https://cvasnievschi.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://cvasnievschi.com/","mainEntity":{"@type":"Person","@id":"https://cvasnievschi.com/#mihai","name":"Mihai Cvasnievschi","url":"https://cvasnievschi.com/","jobTitle":"AI speaker, engineer and adviser","sameAs":["https://www.linkedin.com/in/mihaicvasnievschi/"],"worksFor":{"@type":"Organization","name":"RO AI Labs","url":"https://ai-labs.ro/"},"workLocation":{"@type":"Place","name":"Bucharest, Romania"},"knowsAbout":["AI strategy and adoption","AI literacy","AI coding agents","AI evaluation"]}}</script>
+<meta name="theme-color" content="#090b13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090b13'/%3E%3Cpath d='M9 33h12l6-12 8 21 5-9h15' stroke='%23709bff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#090b13;--paper:#f0ebe1;--text:#f7f2e7;--fog:#b9bfce;--trace:#689dff;--lime:#d8fe45;--blue:#101985;--g:clamp(1.2rem,5vw,5.5rem);--wide:92rem}
+*{box-sizing:border-box}html{scroll-padding-top:6rem}body{margin:0;background:var(--ink);color:var(--text);font:400 1rem/1.53 Arial,Helvetica,sans-serif}
+a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.wrap{width:min(100%,var(--wide));margin:auto;padding-inline:var(--g)}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:850;line-height:1;letter-spacing:-.06em}h2{font-size:clamp(2.2rem,4.7vw,5rem)}h3{font-size:clamp(1.28rem,2.1vw,2rem);line-height:1.04}
+.skip{position:absolute;left:1rem;top:1rem;z-index:8;padding:.5rem 1rem;background:var(--lime);color:var(--ink);transform:translateY(-200%)}.skip:focus{transform:none}
+header{border-bottom:1px solid #282d3e;position:sticky;top:0;z-index:3;background:var(--ink)}.bar{min-height:4.15rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.55rem;font-weight:850;letter-spacing:-.035em;text-decoration:none}.brand span{color:var(--trace);font:900 1.3rem/1 ui-monospace,monospace}.nav{display:flex;gap:.35rem 1.45rem;flex-wrap:wrap;font-size:.95rem}.nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{text-decoration:underline}.nav a:last-child{color:var(--lime)}
+.hero{display:grid;grid-template-columns:1fr 1.02fr;gap:1rem;align-items:center;min-height:clamp(28rem,55vw,43rem);padding-block:clamp(3.2rem,7vw,7.5rem)}.hero h1{font-size:clamp(2.85rem,6.65vw,7.3rem);line-height:.88;letter-spacing:-.074em}.hero h1 span{display:block}.slash{display:block;width:2.7rem;border-top:4px solid var(--trace);margin:1rem 0}.tagline{font-size:clamp(1.37rem,2.45vw,2.74rem);font-weight:780;line-height:1.09;letter-spacing:-.048em;max-width:23ch}.lede{color:var(--fog);max-width:46ch;margin-top:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.35rem}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.68em 1em;text-decoration:none;font-weight:800;border:1px solid var(--fog);font-size:.96rem;line-height:1.2}.primary{background:var(--lime);color:#171a00;border-color:var(--lime)}.button:hover{box-shadow:0 0 0 2px currentColor}.motion{position:relative;min-width:0;margin:0}.signal{width:100%;height:auto;overflow:visible;display:block}.trace-glow{filter:url(#glow)}.signal path,.signal line{fill:none;stroke-linecap:round;stroke-linejoin:round}.motion figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#c1cce3;font:.8rem/1.3 ui-monospace,monospace;letter-spacing:.04em}.linkbtn{appearance:none;min-height:44px;padding:.15rem 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}.controls [hidden]{display:none}
+.chapter{padding-block:clamp(2.8rem,6vw,6.3rem)}.eyebrow{font:700 .78rem/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.75rem}.eyebrow.spot{color:#86b1ff}.chap-intro{max-width:57ch;margin-top:.82rem}
+.speaking{border-top:1px solid #272e46;background:#111626}.feature{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(1.6rem,6vw,7rem)}.keynote{display:flex;flex-direction:column;justify-content:space-between;min-height:15rem;padding:clamp(1.2rem,3vw,2.2rem);border:1px solid #485d8c;background:radial-gradient(ellipse at 86% 30%,#222d73,transparent 58%),#0c1020;text-decoration:none}.keynote:hover h3{text-decoration:underline}.keynote h3{font-size:clamp(1.7rem,3.8vw,3.55rem);max-width:15ch;margin:.5rem 0}.keynote p,.topics p{color:var(--fog)}.keynote .watch{color:var(--lime);margin-top:1.3rem;font-weight:800}.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 2rem;margin-top:2rem}.topics div{border-top:1px solid #657398;padding-top:.9rem}.topics p{margin-top:.38rem}.topiclabel{margin-top:2.1rem;font-weight:800}
+.career{background:var(--paper);color:#121521}.career .eyebrow{color:#253d9d}.career .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.6rem,5vw,6rem)}.milestones{list-style:none;padding:0 0 0 1.6rem;margin:.5rem 0 0;position:relative}.milestones:before{content:"";position:absolute;top:.7rem;bottom:.6rem;left:.37rem;width:2px;background:#204bf5;transform-origin:top}.milestones li{position:relative;padding-bottom:1.2rem}.milestones li:last-child{padding-bottom:0}.milestones li:before{content:"";position:absolute;top:.36rem;left:-1.55rem;width:.83rem;height:.83rem;border:2px solid var(--paper);background:#204bf5;box-shadow:0 0 0 1px #204bf5;border-radius:50%}.milestones p{max-width:52ch;margin-top:.25rem;color:#343a4b}.career-links{margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;font-weight:800}
+.writing{background:var(--blue)}.articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem 2rem;margin-top:1.7rem}.articles a{border-top:1px solid #aeb8ff;padding-top:1rem;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}.articles a:hover h3{text-decoration:underline}.articles .read{margin-top:auto;color:#e1e3ff;font-size:.9rem;text-decoration:underline}.articles p{color:#e1e3ff}
+.contact{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(1.7rem,6vw,6rem)}.contact p{margin-top:.9rem;color:var(--fog)}.bio{border-left:2px solid var(--trace);padding-left:1rem}.bio .linkbtn{color:var(--lime);font-weight:700}.status{min-height:1.5em;color:var(--fog);font-size:.9rem}.foot{border-top:1px solid #292f41;padding-block:1.05rem;font-size:.95rem;color:var(--fog);display:flex;justify-content:space-between;gap:.6rem 1.2rem;flex-wrap:wrap}.foot span:last-child{display:flex;gap:.85rem 1.1rem;flex-wrap:wrap}
+@media(max-width:52rem){.hero,.feature,.career .wrap,.contact{grid-template-columns:1fr}.hero{padding-block:2.85rem 2rem;min-height:0}.motion{max-width:46rem;margin-top:.6rem}.hero h1{font-size:clamp(3rem,10vw,6rem)}.hero h1 span{display:inline}.topics,.articles{gap:1.2rem}}
+@media(max-width:38rem){html{scroll-padding-top:7rem}.bar{display:block;padding-block:.65rem .26rem}.nav{gap:0 1.05rem}.hero h1 span{display:block}.hero h1{font-size:clamp(2.55rem,10vw,4.2rem);letter-spacing:-.065em}.hero{padding-top:2.15rem}.topics,.articles{grid-template-columns:1fr}.keynote{min-height:12.5rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.journey-reveal .milestones:before{animation:timeline .7s ease-out both}@keyframes timeline{from{transform:scaleY(0)}to{transform:scaleY(1)}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="top wrap">
-      <a class="brand" href="#intro">Mihai Cvasnievschi</a>
-      <nav aria-label="Main navigation"><a href="#writing">Writing</a><span class="divider" aria-hidden="true">/</span><a href="#work">Work</a><span class="divider" aria-hidden="true">/</span><a href="#speaking">Speaking</a></nav>
-      <div class="folios" aria-hidden="true"><span data-current>01</span><span>02</span><span>03</span></div>
-    </div>
-  </header>
-  <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="headline">
-      <div class="hero-grid">
-        <div>
-          <h1 id="headline">What survives<br>the AI demo?</h1>
-          <p>AI adviser, engineer and speaker in Bucharest, Romania.</p>
-        </div>
-        <svg class="slide-art" viewBox="0 0 350 235" aria-hidden="true" focusable="false">
-          <path d="M17 119h58m-29-29v58" fill="none" stroke="#0b0b0c" stroke-width="1.5"/>
-          <path fill="none" stroke="#1a15ff" stroke-width="4" stroke-linejoin="round" d="M164 14c-51 0-77 38-77 104s26 104 77 104 77-38 77-104S215 14 164 14Zm0 40c22 0 30 21 30 64s-8 64-30 64-30-21-30-64 8-64 30-64ZM294 75l-39 24V52l53-33h34v199h-48Z"/>
-        </svg>
-      </div>
-      <p class="hero-action"><a href="#writing">Read the writing <span aria-hidden="true">↘</span></a></p>
-    </section>
-    <section id="writing" class="chapter writing" aria-labelledby="writing-title">
-      <div class="wrap">
-        <h2 id="writing-title"><span class="index" aria-hidden="true">02 / </span>Published articles</h2>
-        <ul class="links">
-          <li><a class="entry" href="https://www.linkedin.com/pulse/agentic-ai-transformation-surprise-mihai-cvasnievschi-t6xxf/"><span><span class="entry-title">The (Agentic) AI Transformation Surprise</span><span class="note">Why the best outcome of an AI project might be finding out you don’t need AI.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/who-else-room-when-you-type-mihai-cvasnievschi-u1nif/"><span><span class="entry-title">Who Else Is In The Room When You Type?</span><span class="note">What to think through before pasting sensitive work into an AI tool.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/genai-school-ai-literacy-everybody-first-contact-mihai-cvasnievschi-8zjtf/"><span><span class="entry-title">The First-Contact Protocol</span><span class="note">Three conversations to have with an AI tool before you trust it with real work.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/ai-work-understanding-gdpval-benchmark-mihai-cvasnievschi-g3usf/"><span><span class="entry-title">AI at Work: Understanding the GDPval Benchmark</span><span class="note">What a benchmark built around professional tasks measures, and what it leaves out.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/everyone-building-parrots-beaver-bought-clearing-mihai-cvasnievschi-gmlff/"><span><span class="entry-title">Everyone Is Building Parrots. The Beaver Bought the Clearing.</span><span class="note">A fable about what becomes more valuable when making content becomes cheap.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/genai-school-ai-literacy-everybody-scope-mihai-cvasnievschi-62s8f/"><span><span class="entry-title">GenAI School: SCOPE</span><span class="note">How to decide if a task is a good fit for AI before opening the tool.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/genai-school-ai-literacy-everybody-gap-mihai-cvasnievschi-icu3f/"><span><span class="entry-title">GenAI School: The Gap</span><span class="note">Why workplace AI training needs to teach both skill and responsibility.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/seeking-collaborators-white-paper-peer-to-peer-models-cvasnievschi/"><span><span class="entry-title">Seeking Collaborators: Peer-to-Peer Inference</span><span class="note">An early call for collaborators on distributed inference.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-          <li><a class="entry" href="https://www.linkedin.com/pulse/generative-ai-going-simplify-software-developers-job-cvasnievschi/"><span><span class="entry-title">Generative AI is going to simplify software developer’s job!</span><span class="note">A March 2023 experiment in writing with GPT-4.</span></span><span class="out">LinkedIn <span aria-hidden="true">↗</span></span></a></li>
-        </ul>
-        <p><a href="https://www.linkedin.com/in/mihaicvasnievschi/recent-activity/articles/">Browse the article archive on LinkedIn</a></p>
-      </div>
-    </section>
-    <section id="work" class="chapter work" aria-labelledby="work-title">
-      <div class="wrap">
-        <h2 id="work-title"><span class="index" aria-hidden="true">03 / </span>Work, talks &amp; community</h2>
-        <ul class="links">
-          <li><a class="entry" href="https://ship-it-with.ai/"><span class="entry-title">Ship It With AI</span><span class="note">A field manual for teams building software with coding agents.</span></a></li>
-          <li><a class="entry" href="https://ship-it-with.ai/talks/i-love-tech-2026/"><span class="entry-title">I Love Tech keynote</span><span class="note">What coding agents change about building software, and what you still need to check.</span></a></li>
-          <li><a class="entry" href="https://lets-talk-ai.ro/"><span class="entry-title">Let’s Talk AI</span><span class="note">A monthly Bucharest mixer for people building with AI and putting it to work.</span></a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-  <footer id="speaking" class="contact wrap">
-    <a href="mailto:mc@ai-labs.ro?subject=Speaking%20invitation">Invite me to speak <span aria-hidden="true">↗</span></a>
-    <div class="contact-links"><a href="https://ai-labs.ro/">RO AI Labs <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/mihaicvasnievschi/">LinkedIn <span aria-hidden="true">↗</span></a></div>
-  </footer>
-  <script>
-    (() => {
-      const header = document.querySelector('.header');
-      const writing = document.getElementById('writing');
-      const work = document.getElementById('work');
-      const marks = [...document.querySelectorAll('.folios span')];
-      const nav = [...document.querySelectorAll('nav a')];
-      let queued = false;
-      function update() {
-        queued = false;
-        const line = Math.max(header.getBoundingClientRect().bottom + 2, innerHeight * 0.45);
-        const nearEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 3;
-        const active = nearEnd || work.getBoundingClientRect().top <= line ? 2 : writing.getBoundingClientRect().top <= line ? 1 : 0;
-        marks.forEach((mark, i) => mark.toggleAttribute('data-current', i === active));
-        const activeLink = location.hash === '#speaking' && nearEnd ? 2 : active - 1;
-        nav.forEach((link, i) => i === activeLink ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
-      }
-      function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-      addEventListener('scroll', schedule, {passive:true});
-      addEventListener('resize', schedule);
-      addEventListener('hashchange', schedule);
-      update();
-    })();
-  </script>
-</body>
-</html>
+<body id="intro">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="#top"><span aria-hidden="true">//</span>Mihai Cvasnievschi</a><nav class="nav" aria-label="Main navigation"><a href="#speaking">Speaking</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="name">
+<div><h1 id="name"><span>Mihai</span> <span>Cvasnievschi</span></h1><span class="slash" aria-hidden="true"></span>
+<p class="tagline">AI that holds up in the real world.</p><p class="lede">I’m a speaker, AI adviser and engineer based in Bucharest, Romania. I talk about what AI can do, where it breaks, and how to tell the difference.</p>
+<div class="actions"><a class="button primary" href="#contact">Invite me to speak</a><a class="button" href="#speaking">Explore the keynote</a></div></div>
+<figure class="motion">
+<svg class="signal" viewBox="0 0 630 320" aria-hidden="true" focusable="false">
+<defs><filter id="glow" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="beam" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#4c7cff" stop-opacity="0"/><stop offset=".5" stop-color="#bdf1ff"/><stop offset="1" stop-color="#4c7cff" stop-opacity="0"/></linearGradient><clipPath id="trace-mask"><rect id="trace-cut" width="630" height="320"/></clipPath></defs>
+<path d="M4 165H625" stroke="#52658f" opacity=".28" stroke-width="1" stroke-dasharray="3 7"/>
+<g id="trace-pixels" fill="#5785ff"></g>
+<g clip-path="url(#trace-mask)">
+<path class="trace-glow" d="M265 165 C280 165 287 196 298 170 S311 123 323 166 S340 214 352 164 S365 112 377 166 S396 260 414 146 S435 82 453 160 S475 204 488 163 S506 122 519 164 S537 189 547 164 S563 150 571 164 S586 177 598 164 S610 159 626 164" stroke="#2759ff" stroke-width="10"/>
+<path d="M265 165 C280 165 287 196 298 170 S311 123 323 166 S340 214 352 164 S365 112 377 166 S396 260 414 146 S435 82 453 160 S475 204 488 163 S506 122 519 164 S537 189 547 164 S563 150 571 164 S586 177 598 164 S610 159 626 164" stroke="#a9d8ff" stroke-width="2.4"/>
+</g>
+<line id="trace-beam" x1="265" x2="265" y1="14" y2="306" stroke="url(#beam)" stroke-width="2.3"/>
+</svg>
+<figcaption class="controls"><span>Noise becomes signal</span><button type="button" class="linkbtn" id="replay" hidden>Replay motion</button></figcaption>
+</figure>
+</section>
+<section class="chapter speaking" id="speaking" aria-labelledby="speaking-title"><div class="wrap">
+<div class="feature"><div><span class="eyebrow spot">Speaking &amp; podcasts</span><h2 id="speaking-title">What happens after the AI demo?</h2><p class="chap-intro">I bring real examples from building with AI: what the tool got right, what the team still had to check, and how to decide whether to ship.</p></div>
+<a class="keynote" href="https://ship-it-with.ai/talks/i-love-tech-2026/"><span class="eyebrow spot">Featured keynote · I Love Tech Bucharest</span><div><h3>How AI agents change who can build software</h3><p>A live example of using a coding agent, then checking its work.</p></div><span class="watch">Explore the keynote</span></a></div>
+<p class="topiclabel">Topics for a talk or podcast</p><div class="topics"><div><h3>Would you ship it?</h3><p>What to verify before handing software built by an AI agent to real users.</p></div><div><h3>After the pilot</h3><p>How to choose the first workflow worth automating and measure whether it got better.</p></div><div><h3>AI that stays local</h3><p>When privacy, power or latency matter enough to keep AI off the cloud.</p></div></div>
+</div></section>
+<section class="chapter career" id="work" aria-labelledby="work-title"><div class="wrap"><div><span class="eyebrow">Selected experience</span><h2 id="work-title">From software to production AI.</h2><p class="chap-intro">The work behind the talks: leading engineering teams, advising businesses and building systems that have to work outside a demo.</p><div class="career-links"><a href="https://ai-labs.ro/mihai-cvasnievschi/">Full professional bio</a><a href="https://ai-labs.ro/">RO AI Labs advisory</a></div></div>
+<ol class="milestones"><li><h3>Engineering leadership</h3><p>Led a 60-person engineering organization and helped set a five-year technology roadmap in logistics.</p></li><li><h3>RO AI Labs · Founder since 2016</h3><p>Advises teams on adopting AI. Selected work includes a self-hosted retrieval and agent platform for a telecom operator.</p></li><li><h3>Edge AI and neuromorphic computing</h3><p>Worked on low-power AI and presented neuromorphic demonstrations at CES and Embedded World in 2024.</p></li></ol></div></section>
+<section class="chapter writing" id="writing" aria-labelledby="writing-title"><div class="wrap"><span class="eyebrow">From LinkedIn</span><h2 id="writing-title">Published articles.</h2><div class="articles">
+<a href="https://www.linkedin.com/pulse/agentic-ai-transformation-surprise-mihai-cvasnievschi-t6xxf/"><h3>The (Agentic) AI Transformation Surprise</h3><p>Why the best outcome of an AI project might be finding out you don’t need AI.</p><span class="read">Read on LinkedIn · 10 min</span></a>
+<a href="https://www.linkedin.com/pulse/who-else-room-when-you-type-mihai-cvasnievschi-u1nif/"><h3>Who Else Is In The Room When You Type?</h3><p>What to think through before pasting sensitive work into an AI tool.</p><span class="read">Read on LinkedIn · 5 min</span></a>
+<a href="https://www.linkedin.com/pulse/genai-school-ai-literacy-everybody-first-contact-mihai-cvasnievschi-8zjtf/"><h3>The First-Contact Protocol</h3><p>Three conversations to have with an AI tool before you trust it with real work.</p><span class="read">Read on LinkedIn · 13 min</span></a>
+<a href="https://www.linkedin.com/pulse/ai-work-understanding-gdpval-benchmark-mihai-cvasnievschi-g3usf/"><h3>AI at Work: Understanding the GDPval Benchmark</h3><p>What a benchmark built around professional tasks measures, and what it leaves out.</p><span class="read">Read on LinkedIn · 3 min</span></a>
+<a href="https://www.linkedin.com/pulse/everyone-building-parrots-beaver-bought-clearing-mihai-cvasnievschi-gmlff/"><h3>Everyone Is Building Parrots. The Beaver Bought the Clearing.</h3><p>A fable about what becomes more valuable when making content becomes cheap.</p><span class="read">Read on LinkedIn · 5 min</span></a>
+<a href="https://www.linkedin.com/pulse/genai-school-ai-literacy-everybody-scope-mihai-cvasnievschi-62s8f/"><h3>GenAI School: SCOPE</h3><p>How to decide if a task is a good fit for AI before opening the tool.</p><span class="read">Read on LinkedIn · 23 min</span></a>
+</div><details style="margin-top:2rem"><summary style="cursor:pointer;text-decoration:underline">More published articles</summary><div class="articles">
+<a href="https://www.linkedin.com/pulse/genai-school-ai-literacy-everybody-gap-mihai-cvasnievschi-icu3f/"><h3>GenAI School: The Gap</h3><p>Why workplace AI training needs to teach both skill and responsibility.</p><span class="read">Read on LinkedIn · 17 min</span></a>
+<a href="https://www.linkedin.com/pulse/seeking-collaborators-white-paper-peer-to-peer-models-cvasnievschi/"><h3>Seeking Collaborators: Peer-to-Peer Inference</h3><p>An early call for collaborators on distributed inference.</p><span class="read">Read on LinkedIn · 2 min</span></a>
+<a href="https://www.linkedin.com/pulse/generative-ai-going-simplify-software-developers-job-cvasnievschi/"><h3>Generative AI is going to simplify software developer’s job!</h3><p>A March 2023 experiment in writing with GPT-4.</p><span class="read">Read on LinkedIn · 2 min</span></a>
+</div></details><p style="margin-top:1.5rem"><a href="https://www.linkedin.com/in/mihaicvasnievschi/recent-activity/articles/">Browse the article archive on LinkedIn</a></p></div></section>
+<section id="contact" class="chapter wrap contact" aria-labelledby="contact-title"><div><span class="eyebrow spot">Keynotes &amp; podcasts</span><h2 id="contact-title">Let’s talk.</h2><p>Tell me who’s listening and what you want them to take away.</p><div class="actions"><a class="button primary" href="mailto:mc@ai-labs.ro?subject=Speaking%20or%20podcast%20invitation">Send an invitation</a><a class="button" href="https://www.linkedin.com/in/mihaicvasnievschi/">Connect on LinkedIn</a></div></div>
+<div class="bio"><h3>Short bio for hosts</h3><p id="host-bio">Mihai Cvasnievschi is a Bucharest-based AI speaker, engineer and founder of RO AI Labs. He has led engineering teams and built AI systems for production, from private AI platforms to low-power devices. He writes Ship It With AI and co-organizes Let’s Talk AI, a monthly mixer in Bucharest.</p><button class="linkbtn" id="copy-bio" type="button" hidden>Copy bio</button><div class="status" id="copy-status" role="status"></div></div></section>
+</main><footer><div class="wrap foot"><span>Mihai Cvasnievschi · Bucharest, Romania</span><span><a href="https://ship-it-with.ai/">Ship It With AI</a><a href="https://lets-talk-ai.ro/">Let’s Talk AI</a><a href="https://ai-labs.ro/">RO AI Labs</a></span></div></footer>
+<script>
+(() => {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const pixels = document.querySelector('#trace-pixels');
+  const cut = document.querySelector('#trace-cut');
+  const beam = document.querySelector('#trace-beam');
+  const replay = document.querySelector('#replay');
+  let seed = 43;
+  function rand(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  const points = Array.from({length:94},() => {
+    const n = document.createElementNS(svgNS,'rect');
+    const x = 26 + Math.pow(rand(),.62)*243;
+    const y = 165 + (rand()-.5)*(100+rand()*210);
+    const sz = 1.4 + rand()*5.4;
+    const opacity = .22 + rand()*.69;
+    n.setAttribute('width',sz); n.setAttribute('height',sz);
+    n.setAttribute('fill',rand()>.76 ? '#cfddfc' : '#507fff');
+    pixels.append(n); return {n,x,y,opacity};
+  });
+  let frame = 0, started = 0;
+  function draw(t) {
+    const ease = 1 - Math.pow(1-t,3);
+    const sweep = 84 + 181 * ease;
+    cut.setAttribute('width', t >= 1 ? 630 : 265 + 365 * Math.max(0, Math.min(1,(t-.28)/.68)));
+    beam.setAttribute('x1',sweep); beam.setAttribute('x2',sweep);
+    points.forEach(({n,x,y,opacity}) => {
+      const settle = Math.max(0,Math.min(1,(sweep-x+48)/112));
+      n.setAttribute('x',x.toFixed(2)); n.setAttribute('y',(165+(y-165)*(1-.18*settle)).toFixed(2));
+      n.setAttribute('opacity',(opacity*(.55+.45*ease)).toFixed(2));
+    });
+  }
+  function tick(now){ if(!started)started=now; const t=Math.min(1,(now-started)/1500); draw(t); if(t<1)frame=requestAnimationFrame(tick); }
+  function play(){ cancelAnimationFrame(frame); started=0; replay.hidden=reduce.matches; if(reduce.matches){draw(1);return;} draw(0); frame=requestAnimationFrame(tick); }
+  replay.addEventListener('click',play); reduce.addEventListener('change',play); play();
+  if('IntersectionObserver' in window){const el=document.querySelector('#work'); const observer=new IntersectionObserver((entries)=>{if(entries.some(e=>e.isIntersecting)){el.classList.add('journey-reveal');observer.disconnect();}},{threshold:.2});observer.observe(el);}
+  const copy=document.querySelector('#copy-bio'), bio=document.querySelector('#host-bio'), status=document.querySelector('#copy-status');copy.hidden=false;
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bio.textContent.trim());status.textContent='Bio copied.';}catch{const sel=getSelection(), range=document.createRange();range.selectNodeContents(bio);sel.removeAllRanges();sel.addRange(range);status.textContent='Bio selected. Use your device’s copy command.';}});
+})();
+</script>
+</body></html>
